@@ -1,0 +1,495 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+
+\title[The pentagon radius in a fractional Jung problem]{The pentagon radius in a fractional Jung problem}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 2026}
+\hypersetup{pdftitle={The pentagon radius in a fractional Jung problem},pdfauthor={Yitzchak Shmalo}}
+\subjclass[2020]{52C10, 52A10, 52C15}
+\keywords{Jung's theorem, partial covering, point sets of unit diameter, multiple covering, Reuleaux pentagon}
+
+\begin{abstract}
+For $n$ points in the plane of diameter at most $1$, let $N_n(r)$ be the largest $k$ such that every such set has $k$
+points in some closed disk of radius $r$. Bezdek and Henderschedt showed $N_n(r)\le\lceil 2n/3\rceil$ for $r<1/\sqrt3$.
+Let $g=1/(2\cos(\pi/10))=0.52573\dots$ be the circumradius of the regular pentagon of diameter $1$. We prove that
+$N_n(r)=\lceil 2n/3\rceil$ for every $n$ if and only if $g\le r<1/\sqrt3$. The main step is that every planar set of
+diameter at most $1$ is covered twice by three disks of radius $g$; part of the proof is a finite certificate checked in
+exact rational arithmetic. Below $g$ we show $N_n(r)\le\lceil 3n/5\rceil$, with equality for $g-7\cdot10^{-6}\le r<g$,
+by a stability theorem for the pentagon. Thus $\lim_n N_n(r)/n$ jumps from $3/5$ to $2/3$ at $r=g$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+All disks are closed. For $n\ge1$ and $r>0$ let $N_n(r)$ be the largest integer $k$ such that every set of $n$ points in
+the plane of diameter at most $1$ has $k$ of its points in some disk of radius $r$. This function was introduced by Bezdek
+and Henderschedt~\cite{BH}. By Jung's theorem~\cite{Ju01,Ju10} $N_n(r)=n$ for $r\ge J:=1/\sqrt3$. The value $N_n(r)$ is
+non-decreasing in $r$. As in~\cite{FJ}, the examples below consist of distinct points, and all lower bounds hold for
+multisets as well.
+
+Three clusters of points near the vertices of an equilateral triangle of side slightly less than $1$ show that
+$N_n(r)\le\lceil 2n/3\rceil$ for $r<J$~\cite[Proposition~3]{BH}. It is shown in~\cite{FJ} that equality holds for
+$2/\sqrt{13}\le r<J$, and that the set of $r$ for which $N_n(r)=\lceil 2n/3\rceil$ for every $n$ is an interval with
+right end $J$ whose left end $r_0$ satisfies $0.5176\le r_0\le 0.5547$. We determine it.
+
+Throughout,
+\[
+  g=\frac{1}{2\cos(\pi/10)}=\sqrt{\frac{5-\sqrt5}{10}}=0.5257311121\dots
+\]
+is the circumradius of the regular pentagon whose diagonals have length $1$, that is, of the regular pentagon of
+diameter $1$.
+
+\begin{theorem}\label{thm:main}
+Let $0<r<J$. Then $N_n(r)=\lceil 2n/3\rceil$ for every $n\ge1$ if and only if $r\ge g$. For every $r<g$ and every $n$,
+$N_n(r)\le\lceil 3n/5\rceil$; in particular $N_5(r)\le3<4=\lceil 10/3\rceil$.
+\end{theorem}
+
+The lower bound in Theorem~\ref{thm:main} comes from a double covering.
+
+\begin{theorem}\label{thm:double}
+Every nonempty compact set $K\subset\R^2$ of diameter at most $1$ is covered by three disks of radius $g$ such that every
+point of $K$ lies in at least two of them. The radius $g$ cannot be decreased: for the vertex set of a regular pentagon of
+diameter $1$, any three disks covering every vertex twice include one of radius at least $g$.
+\end{theorem}
+
+For $K$ of circumradius at least $0.526$ the proof uses a finite certificate: $76$ parameter intervals, $2498$ splitting
+steps and $2574$ disk witnesses, all with integer data, checked by a short program in exact rational arithmetic
+(Section~\ref{sec:cert}). The rest of the proof is by hand.
+
+For a compact $K$ of diameter at most $1$ write $d_2(K)$ for the smallest $\rho$ such that $K$ is covered by three disks of
+radius $\rho$ with every point of $K$ in at least two of them; the minimum exists by compactness. Theorem~\ref{thm:double}
+says $d_2(K)\le g$. The sets with $d_2(K)$ close to $g$ are close to a regular pentagon.
+
+\begin{theorem}\label{thm:stab}
+Let $K\subset\R^2$ be compact of diameter at most $1$, let $0\le\varepsilon\le 7\cdot10^{-6}$, and suppose
+$d_2(K)\ge g-\varepsilon$. Let $O$ be the center of the smallest disk containing $K$. Then there is a regular pentagon of
+diameter $1$ centered at $O$, with vertices $v_1,\dots,v_5$, and points $s_1,\dots,s_5\in K$ with $|s_i-v_i|\le
+2000\varepsilon$.
+\end{theorem}
+
+\begin{corollary}\label{cor:equal}
+$d_2(K)=g$ if and only if $K$ contains the vertices of a regular pentagon of diameter $1$.
+\end{corollary}
+
+The last result fills in the counting function just below $g$.
+
+\begin{theorem}\label{thm:threefifths}
+For $g-7\cdot10^{-6}\le r<g$ and every $n\ge1$, $N_n(r)=\lceil 3n/5\rceil$.
+\end{theorem}
+
+Hence the limit $c(r)=\lim_n N_n(r)/n$ considered in~\cite{BH} equals $3/5$ on $[g-7\cdot10^{-6},g)$ and $2/3$ on $[g,J)$.
+Bezdek and Henderschedt proved $c(r)\le 3/5$ on $[1/2,(\sqrt3-1)/\sqrt2)$ using five points on the boundary of a Reuleaux triangle
+\cite[Proposition~5]{BH}; Theorem~\ref{thm:main} extends this bound to all $r<g$, and $(\sqrt3-1)/\sqrt2=0.5176\dots<g$.
+
+The value $7\cdot10^{-6}$ only reflects the constants in our stability estimate. Since $N_n$ is non-decreasing, the $r<g$
+with $N_n(r)=\lceil 3n/5\rceil$ for every $n$ form an interval $I$ with right end $g$. A disk of radius less than $1/2$
+contains at most one vertex of an equilateral triangle of side close to $1$, so $N_n(r)\le\lceil n/3\rceil$ for $r<1/2$
+\cite[Proposition~3]{BH}, and $I\subset[1/2,g)$. The left end of $I$ is not determined here.
+
+Section~\ref{sec:sectors} reduces Theorem~\ref{thm:double} to a statement about a region $W_R$ depending on the
+circumradius $R$ of $K$. Section~\ref{sec:analytic} proves it for $g<R\le0.526$ and Section~\ref{sec:cert} for $R\ge0.526$.
+Section~\ref{sec:counts} proves Theorem~\ref{thm:main}, and Section~\ref{sec:stab} proves Theorems~\ref{thm:stab}
+and~\ref{thm:threefifths}.
+
+\section{Three sectors}\label{sec:sectors}
+
+Let $K$ be compact of diameter at most $1$, let $B(O,R)$ be its smallest enclosing disk, and put $O=0$. Points of $K$ on
+the circle $|x|=R$ are called contacts. The center $O$ lies in the convex hull of the contacts: otherwise a line
+separates the contacts from $O$ and moving the center slightly towards the contacts decreases the radius. By
+Carath\'eodory's theorem either two contacts are antipodal, so that $2R\le1$, or three contacts $c_1,c_2,c_3$ span a
+triangle containing $O$ in its interior. In the second case one of the three arcs between consecutive contacts is at
+least $2\pi/3$, and the chord over it has length at most $1$, which gives Jung's bound $R\le J$.
+
+If $R\le g$, three copies of $B(O,R)$ prove Theorem~\ref{thm:double}. Assume from now on that $R>1/2$, so that we are in the
+second case, and that $R\le J$. For $s,t>0$ with $|s-t|\le1\le s+t$ put
+\[
+  A(s,t)=\arccos\frac{s^2+t^2-1}{2st}\in[0,\pi],
+\]
+the angle at $O$ of a triangle with sides $s,t$ opposite a side of length $1$. If $|x|=s$, $|y|=t$ and the angle between
+$x$ and $y$ is $\alpha\in[0,\pi]$, then $|x-y|$ is increasing in $\alpha$, so $|x-y|\le1$ if and only if $\alpha\le
+A(s,t)$. Put
+\[
+  \beta=\pi-A(R,R)=2\arccos\frac{1}{2R},\qquad a=R\cos\beta=\frac1{2R}-R,\qquad b=R\sin\beta=\sqrt{1-\frac1{4R^2}} .
+\]
+
+The rays from $O$ through $-c_1,-c_2,-c_3$ divide $B(O,R)$ into three closed sectors. Let $\Sigma_k$ be the sector bounded
+by the rays through $-c_i$ and $-c_j$, where $\{i,j,k\}=\{1,2,3\}$.
+
+\begin{lemma}\label{lem:reduce}
+For each $k$, the set $K\setminus\operatorname{int}\Sigma_k$ is contained, after a rotation about $O$ and possibly a
+reflection, in the region $W_R=W_R^+\cup W_R^-$, where
+\[
+ W_R^+=\{(x,y): y\ge0,\ x^2+y^2\le R^2,\ bx+ay\ge0,\ (x-a)^2+(y+b)^2\le1\}
+\]
+and $W_R^-$ is the mirror image of $W_R^+$ in the $x$-axis.
+\end{lemma}
+
+\begin{proof}
+Take $k=3$ and rotate so that $c_1=Re^{i\gamma}$ and $c_2=Re^{-i\gamma}$ with $0<\gamma<\pi$, where the arc
+$\{Re^{i\theta}:|\theta|\le\gamma\}$ does not contain $c_3$; then $c_3=Re^{i\psi}$ with $\gamma<\psi<2\pi-\gamma$.
+The sector $\Sigma_3$ is $\{\rho e^{i\theta}:\pi-\gamma\le\theta\le\pi+\gamma\}$, and
+$K\setminus\operatorname{int}\Sigma_3\subset\{\rho e^{i\theta}:|\theta|\le\pi-\gamma\}$. Contacts are at distance at most
+$1$ from each other, so the arcs from $\gamma$ to $\psi$ and from $\psi$ to $2\pi-\gamma$ are each at most $A(R,R)$. Their
+sum is $2\pi-2\gamma$, hence $\gamma\ge\pi-A(R,R)=\beta$.
+
+Let $x=\rho e^{i\theta}\in K$ with $0\le\theta\le\pi-\gamma$. The angle between $x$ and $c_2$ is $\theta+\gamma\le\pi$
+and $|x-c_2|\le1$. The point $(a,-b)=Re^{-i\beta}$ makes the smaller angle $\theta+\beta$ with $x$, so $|x-(a,-b)|\le1$.
+Also $bx_1+ax_2=R\rho\sin(\theta+\beta)\ge0$ because $0\le\theta+\beta\le\pi$. So $x\in W_R^+$. The points with
+$-(\pi-\gamma)\le\theta\le0$ lie in $W_R^-$ by the same argument with $c_1$.
+\end{proof}
+
+Theorem~\ref{thm:double} for $g<R\le J$ therefore follows from the next proposition: if $D_k$ is a disk of radius $g$
+containing $K\setminus\operatorname{int}\Sigma_k$, then a point of $K$ in $\Sigma_i$ lies in $D_j$ and $D_k$ for
+$\{i,j,k\}=\{1,2,3\}$.
+
+\begin{proposition}\label{prop:W}
+Let $g<R\le J$. Every set $X\subset W_R$ of diameter at most $1$ lies in a disk of radius $g$.
+\end{proposition}
+
+We prove Proposition~\ref{prop:W} for $g<R\le0.526$ in Section~\ref{sec:analytic} and for $0.526\le R\le J$ in
+Section~\ref{sec:cert}. In the second range the radius is in fact at most $0.525720<g$.
+
+\section{The range \texorpdfstring{$g<R\le 0.526$}{g < R <= 0.526}}\label{sec:analytic}
+
+Every decimal inequality used in this section and in Section~\ref{sec:stab} is checked in exact rational arithmetic by
+the program \texttt{check\_constants.py} (Section~\ref{sec:data}). We use $0.5257<g<0.526$.
+
+\begin{lemma}\label{lem:angles}
+Let $f(s)=\arccos(1/(2s))$ for $s\ge1/2$. If $s,t\ge1/2$ and $A(s,t)$ is defined, then $A(s,t)\le\pi-f(s)-f(t)$.
+\end{lemma}
+
+\begin{proof}
+Both sides lie in $[0,\pi]$, so it suffices to compare cosines. Since $\cos f(s)=1/(2s)$ and $\sin
+f(s)=\sqrt{4s^2-1}/(2s)$,
+\[
+ \cos\bigl(\pi-f(s)-f(t)\bigr)=\frac{\sqrt{(4s^2-1)(4t^2-1)}-1}{4st},
+\]
+and the inequality $\cos A(s,t)\ge\cos(\pi-f(s)-f(t))$ becomes $2s^2+2t^2-1\ge\sqrt{(4s^2-1)(4t^2-1)}$, which is the
+inequality between the arithmetic and geometric means of $4s^2-1$ and $4t^2-1$.
+\end{proof}
+
+Note that $f(g)=\pi/10$ and $\beta=2f(R)$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:W} for $g<R\le0.526$]
+Suppose $X\subset W_R$ has diameter at most $1$ and its smallest enclosing disk $B(U,q)$ has $q>g$. Since $q>1/2$,
+there are three points $p_1,p_2,p_3\in X$ with $|p_i-U|=q$ spanning a triangle $T$ with $U$ in its interior. Each side of
+$T$ is a chord of length at most $1$ of the circle $|x-U|=q$, so its line is at distance at least
+$d=\sqrt{q^2-1/4}>0.16$ from $U$, and $B(U,d)\subset T$.
+
+\emph{The center $U$ is close to $O$.} If $U\neq0$, the point $U+dU/|U|$ lies in $T$, so some vertex $p$ satisfies
+$(p-U)\cdot U\ge d|U|$. Since $|p|\le R$,
+\[
+ R^2\ge|p|^2=|U|^2+2(p-U)\cdot U+q^2\ge q^2+2d|U|,
+\]
+so $|U|\le(R^2-q^2)/(2d)<(0.526^2-0.5257^2)/0.32<0.001$. Hence $O\in B(U,d)\subset\operatorname{int}T$, and every vertex
+satisfies $0.524<q-0.001\le|p_i|\le R$.
+
+\emph{An angle inequality.} Every point of $W_R$ has polar angle in $[-(\pi-\beta),\pi-\beta]$. Since $O$ is interior to
+$T$, the vertices of largest and smallest polar angle have angles $\theta>0$ and $-\phi<0$ with $\theta+\phi>\pi$. Call
+them $p_1,p_2$, and let $t_i=|p_i|$. The vertex $p_1$ lies in $W_R^+$ (its angle is positive), so it is within distance $1$
+of $Re^{-i\beta}$, and the angle between them is $\theta+\beta\le\pi$; thus $\theta+\beta\le A(R,t_1)$. Likewise
+$\phi+\beta\le A(R,t_2)$. The angle between $p_1$ and $p_2$ is $2\pi-\theta-\phi<\pi$ and $|p_1-p_2|\le1$, so
+$2\pi-\theta-\phi\le A(t_1,t_2)$. Adding the three inequalities and using $\beta=\pi-A(R,R)$,
+\[
+ 4\pi\le A(R,t_1)+A(R,t_2)+A(t_1,t_2)+2A(R,R).
+\]
+By Lemma~\ref{lem:angles} the right side is at most $5\pi-6f(R)-2f(t_1)-2f(t_2)$, so $3f(R)+f(t_1)+f(t_2)\le\pi/2=5f(g)$,
+that is,
+\begin{equation}\label{eq:fsum}
+ \bigl(f(R)-f(t_1)\bigr)+\bigl(f(R)-f(t_2)\bigr)\ge 5\bigl(f(R)-f(g)\bigr).
+\end{equation}
+
+\emph{Passing to squared radii.} Write $f(\sqrt w)=F(w)$; then $F'(w)=D(w)=1/(2w\sqrt{4w-1})$, which is decreasing. All of
+$R^2,t_1^2,t_2^2,g^2$ lie in $[0.524^2,0.526^2]$, where $D(0.526^2)/D(0.524^2)>0.9$. Since $t_i\le R$ and $g<R$, the
+left side of~\eqref{eq:fsum} is at most $D(0.524^2)\sum_i(R^2-t_i^2)$ and the right side is at least
+$5D(0.526^2)(R^2-g^2)$. Hence
+\begin{equation}\label{eq:radii}
+ (R^2-t_1^2)+(R^2-t_2^2)\ge 4.5\,(R^2-g^2).
+\end{equation}
+
+\emph{Barycentric weights.} Write $U=\sum_i\lambda_ip_i$ with barycentric coordinates $\lambda_i$. The coordinate
+$\lambda_i$ is the distance $h_i$ from $U$ to the side opposite $p_i$ divided by the altitude from $p_i$, and this altitude
+is at most $h_i+|p_i-U|=h_i+q$. As $h_i\ge d$ and $q\le R\le0.526$, $\lambda_i\ge d/(d+q)>0.16/0.686>0.23$. Since all
+$p_i$ lie on the circle $|x-U|=q$,
+\[
+ q^2+|U|^2=\sum_i\lambda_i|p_i|^2\le R^2-\lambda_1(R^2-t_1^2)-\lambda_2(R^2-t_2^2)\le R^2-0.23\cdot4.5\,(R^2-g^2),
+\]
+using $|p_3|\le R$. As $0.23\cdot4.5=1.035>1$ and $R>g$, the right side is less than $g^2$, contradicting $q>g$.
+\end{proof}
+
+\section{The range \texorpdfstring{$0.526\le R\le J$}{0.526 <= R <= 1/sqrt3}: a rational certificate}\label{sec:cert}
+
+\begin{lemma}\label{lem:cert}
+Let $0.526\le R\le J$. Every set $X\subset W_R$ of diameter at most $1$ lies in a disk of radius $0.525720$.
+\end{lemma}
+
+Note $0.525720+7\cdot10^{-6}<g$. Work in units of $10^{-6}$ and put $S=10^6$. The certificate splits $[526000,577351]$, a
+range of $SR$ that contains $[0.526S,JS]$, into $76$ consecutive closed intervals $[l,u]$ with integer ends. On such an
+interval $Sa=S^2/(2SR)-SR$ decreases and $(Sb)^2=S^2-S^4/(4(SR)^2)$ increases with $R$. So
+$a_-=S^2/(2u)-u$ and $a_+=S^2/(2l)-l$ bound $Sa$, and integers $b_-$, $b_+$ with $0<b_-^2\le S^2-S^4/(4l^2)$ and
+$b_+^2\ge S^2-S^4/(4u^2)$ bound $Sb$, for every $R$ in the interval; the program checks $0<a_-$.
+
+\emph{Initial polygons.} Start from the rectangle $[-u,u]\times[0,u]$ and impose $b_-x+a_+y\ge0$; for $x<0$ this is implied by
+$bx+ay\ge0$ because $a\le a_+/S$, $b\ge b_-/S$ and $y\ge0$, and for $x\ge0$ both terms are nonnegative. For each integer vector
+$n=(n_1,n_2)\neq0$ in a list supplied by the certificate, impose
+\[
+ n\cdot p\le\bigl\lceil u|n|\bigr\rceil
+ \quad\text{and}\quad
+ n\cdot p\le\max(n_1a_-,n_1a_+)+\max(-n_2b_-,-n_2b_+)+\bigl\lceil S|n|\bigr\rceil .
+\]
+The first follows from $|p|\le SR\le u$ and the second from $|p-S(a,-b)|\le S$, both by the Cauchy--Schwarz inequality.
+This gives a convex polygon $P^+\supset SW_R^+$ for every $R$ in the interval, and its mirror image $P^-\supset SW_R^-$.
+
+\emph{Splitting and leaves.} The certificate is a binary tree for each interval. At an internal node it gives an integer
+vector $n\neq0$ and integers $\tau_1,\tau_2$ with $\tau_1+\tau_2\ge0$ and $(\tau_1+\tau_2)^2\ge S^2|n|^2$. A set of diameter at most $S$
+cannot contain a point $p$ with $n\cdot p>\tau_1$ and a point $p'$ with $-n\cdot p'>\tau_2$, because then $n\cdot(p-p')>S|n|$.
+So the set lies in the half-plane $n\cdot p\le\tau_1$ or in $-n\cdot p\le\tau_2$; the two children are obtained by
+intersecting both polygons with one or the other. At a leaf the certificate gives an integer point $z$, and the program
+checks that every vertex of both current polygons is at distance at most $525720$ from $z$; by convexity the disk
+$B(z,525720)$ then contains both polygons. A leaf at which both polygons are empty needs no disk. All inequalities are
+closed, so boundary points are kept throughout.
+
+The program \texttt{verify\_sectors.py} reads the certificate, rebuilds the initial polygons, clips them by exact rational
+Sutherland--Hodgman clipping, and checks every node, every leaf and the contiguity of the $76$ intervals. It accepts
+$2498$ splitting nodes and $2574$ disk leaves. It also checks that a leaf with a displaced center and a node with a
+collapsed split are rejected. It uses only the Python standard library, no floating point and no trigonometric
+function, and does not import the program that produced the certificate. This proves Lemma~\ref{lem:cert}, and with
+Section~\ref{sec:analytic} it proves Proposition~\ref{prop:W}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:double}]
+If $R\le g$ use three copies of the enclosing disk. If $R>g$ then $R>1/2$, and Lemma~\ref{lem:reduce} with
+Proposition~\ref{prop:W} gives disks $D_1,D_2,D_3$ of radius $g$ with $K\setminus\operatorname{int}\Sigma_k\subset D_k$.
+A point of $K$ in $\Sigma_i$ is outside $\operatorname{int}\Sigma_j$ and $\operatorname{int}\Sigma_k$, so it lies in
+$D_j\cap D_k$.
+
+For the second statement let $v_1,\dots,v_5$ be the vertices of a regular pentagon of diameter $1$, so its circumradius
+is $g$. Three disks covering each vertex twice have at least ten incidences, so one disk contains four vertices. The four
+vertices leave a largest angular gap of $144^\circ<180^\circ$, so their circumcenter lies in their convex hull and their
+smallest enclosing disk is the circumcircle, of radius $g$.
+\end{proof}
+
+\section{Counting: proof of Theorem~\ref{thm:main}}\label{sec:counts}
+
+\emph{Lower bound for $r\ge g$.} Let $P$ be a set or multiset of $n$ points of diameter at most $1$. By
+Theorem~\ref{thm:double} three disks of radius $g\le r$ cover each point twice, so they carry at least $2n$ incidences and
+one of them contains at least $2n/3$ points. Hence $N_n(r)\ge\lceil2n/3\rceil$, and with the triangle example
+of~\cite[Proposition~3]{BH} (with distinct points, as in~\cite{FJ}) $N_n(r)=\lceil 2n/3\rceil$ for $g\le r<J$.
+
+\emph{Upper bound for $r<g$.} Fix $r<g$ and $n$. Choose $\lambda<1$ with $\lambda g>r$ and let $w_0,\dots,w_4$ be the
+vertices, in cyclic order, of a regular pentagon of diameter $\lambda$. Take $\delta>0$ with $2\delta\le1-\lambda$ and
+$\delta<\lambda g-r$. Put $m_i=\lfloor (i+1)n/5\rfloor-\lfloor in/5\rfloor$ distinct points in $B(w_i,\delta)$, for
+$i=0,\dots,4$; the resulting set has $n$ points and diameter at most $\lambda+2\delta\le1$.
+
+Any three vertices of the pentagon that are not consecutive form an acute triangle inscribed in its circumcircle, and
+any four vertices have their circumcenter in their convex hull, as above; in both cases the smallest enclosing disk has
+radius $\lambda g$. Moving each point by at most $\delta$ changes the radius of the smallest enclosing disk by at most
+$\delta$. So a disk of radius $r<\lambda g-\delta$ meets the clusters of at most three cyclically consecutive vertices
+(every set of at most two vertices of a pentagon lies in three consecutive ones). Three consecutive clusters carry
+$\lfloor (i+3)n/5\rfloor-\lfloor in/5\rfloor\le\lceil 3n/5\rceil$ points when $i\le2$, and for the two triples passing
+through $w_4$ and $w_0$ the count is $n$ minus the size of the two remaining consecutive clusters, at most
+$n-\lfloor2n/5\rfloor=\lceil3n/5\rceil$. Hence $N_n(r)\le\lceil3n/5\rceil$. For $n=5$ this is $3<4$, so
+$N_5(r)\neq\lceil 10/3\rceil$ and the equality $N_n(r)=\lceil2n/3\rceil$ fails for some $n$ whenever $r<g$. This proves
+Theorem~\ref{thm:main}. \qed
+
+\section{Stability and the interval below \texorpdfstring{$g$}{g}}\label{sec:stab}
+
+\begin{proof}[Proof of Theorem~\ref{thm:stab}]
+Let $B(O,R)$, $O=0$, be the smallest enclosing disk of $K$. Three copies of it cover $K$ twice, so $R\ge d_2(K)\ge
+g-\varepsilon>0.5257$, and the construction of Section~\ref{sec:sectors} applies. For each $k$ let $q_k$ be the radius of the
+smallest disk containing $K\setminus\operatorname{int}\Sigma_k$, and let $q=\max_kq_k$. As in the proof of
+Theorem~\ref{thm:double}, $d_2(K)\le q\le R$, so $q\ge g-\varepsilon$.
+
+\emph{Radii.} If $R\ge0.526$, Lemma~\ref{lem:cert} gives $q\le0.525720<g-\varepsilon$, which is impossible; so $R<0.526$.
+Choose $k$ with $q_k=q$ and coordinates as in Lemma~\ref{lem:reduce}, so that $X=K\setminus\operatorname{int}\Sigma_k\subset
+W_R$. The first two steps of the proof in Section~\ref{sec:analytic} used only $q>0.5257$ and $R\le0.526$; they give
+the enclosing center $U$ of $X$, vertices $p_1,p_2,p_3$, $d>0.16$, $|U|<0.001$, $O\in\operatorname{int}T$ and
+$|p_i|>0.524$. If $R\ge g$, the rest of that proof gives
+\[
+ q^2\le R^2-1.035(R^2-g^2)=g^2-0.035(R^2-g^2),
+\]
+so $q\le g\le R$ and $R-g\le (g^2-q^2)/(0.035(R+g))\le(g-q)/0.035\le29\varepsilon$. If $R<g$, then $g-\varepsilon\le q\le R<g$.
+In both cases $|R-g|\le29\varepsilon$ and $0\le R-q\le30\varepsilon$. Now
+\[
+ |U|\le\frac{R^2-q^2}{2d}\le\frac{2\cdot0.526\cdot30\varepsilon}{0.32}\le99\varepsilon,
+\]
+and $t_i=|p_i|$ satisfies $g-100\varepsilon\le q-|U|\le t_i\le R\le g+29\varepsilon$. In particular $R,t_1,t_2\in[0.524,0.526]$.
+
+\emph{Angles.} On $[0.524,0.526]^2$ we have $-0.85<\cos A(s,t)<0$, so $\sin A>1/2$, and
+\[
+ \Bigl|\frac{\partial A}{\partial s}\Bigr|=\frac{|s^2-t^2+1|}{2s^2t\sin A(s,t)}<\frac{1.003}{0.524^3}<8,
+\]
+and likewise for $t$. Since $A(g,g)=4\pi/5$, the mean value theorem gives
+\[
+ |A(R,R)-\tfrac{4\pi}5|\le464\varepsilon,\qquad |A(R,t_i)-\tfrac{4\pi}5|\le1040\varepsilon,\qquad
+ |A(t_1,t_2)-\tfrac{4\pi}5|\le1616\varepsilon .
+\]
+Let $c_1=Re^{i\gamma}$, $c_2=Re^{-i\gamma}$, $c_3=Re^{i\psi}$ be the contacts as in Lemma~\ref{lem:reduce}, and let
+$p_1=t_1e^{i\theta}$, $p_2=t_2e^{-i\phi}$ be the vertices of extreme polar angle, as in Section~\ref{sec:analytic}; their
+angles lie in $[-(\pi-\gamma),\pi-\gamma]$. The argument there, with the contact $c_2$ in place of $Re^{-i\beta}$, gives
+$\theta+\gamma\le A(R,t_1)$, $\phi+\gamma\le A(R,t_2)$ and $\theta+\phi\ge2\pi-A(t_1,t_2)$, and Lemma~\ref{lem:reduce}
+gives $\gamma\ge\pi-A(R,R)$. Therefore
+\[
+ \tfrac\pi5-464\varepsilon\le\gamma\le\tfrac12\bigl(A(R,t_1)+A(R,t_2)+A(t_1,t_2)\bigr)-\pi\le\tfrac\pi5+1848\varepsilon,
+\]
+then $\theta\le A(R,t_1)-\gamma\le\frac{3\pi}5+1504\varepsilon$, the same for $\phi$, and $\theta\ge2\pi-A(t_1,t_2)-\phi\ge
+\frac{3\pi}5-3120\varepsilon$, the same for $\phi$. Finally the arcs from $\gamma$ to $\psi$ and from $\psi$ to $2\pi-\gamma$
+are at most $A(R,R)$, so $|\psi-\pi|\le\gamma+A(R,R)-\pi\le2312\varepsilon$.
+
+\emph{Conclusion.} The five points $c_1,p_1,p_2,c_2,c_3$ of $K$ have polar angles within $3120\varepsilon$ of
+$\pi/5$, $3\pi/5$, $-3\pi/5$, $-\pi/5$, $\pi$ and radii within $100\varepsilon$ of $g$. Let $v_1,\dots,v_5$ be the points of
+radius $g$ at these five angles; they are the vertices of a regular pentagon of diameter $1$ centered at $O$. Since
+$|\rho e^{i\theta}-ge^{i\theta_0}|\le|\rho-g|+g|\theta-\theta_0|$, each point is within $(100+0.526\cdot3120)\varepsilon<
+2000\varepsilon$ of its vertex.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:equal}]
+If $d_2(K)=g$, Theorem~\ref{thm:stab} with $\varepsilon=0$ gives five points of $K$ at the vertices of a regular pentagon of
+diameter $1$. Conversely, if $K$ contains such vertices, then $d_2(K)\ge g$ by the second part of
+Theorem~\ref{thm:double}, and $d_2(K)\le g$ by the first.
+\end{proof}
+
+\begin{remark}
+The order $\varepsilon$ in Theorem~\ref{thm:stab} cannot be improved. Shrinking a regular pentagon of diameter $1$ about
+its center by the factor $1-\varepsilon/g$ gives a set of diameter $1-\varepsilon/g$ with $d_2=g-\varepsilon$. If every
+vertex of a regular pentagon of diameter $1$ is within $\eta$ of this set, then two points of the set within $\eta$ of the
+ends of a diagonal are at distance at least $1-2\eta$ from each other, so $\eta\ge\varepsilon/(2g)$.
+\end{remark}
+
+For the lower bound in Theorem~\ref{thm:threefifths} we use the Reuleaux pentagon
+\[
+ H=\bigcap_{i=1}^5 B(v_i,1),
+\]
+where $v_1,\dots,v_5$ are the vertices of a regular pentagon of diameter $1$ centered at $O=0$.
+
+\begin{lemma}\label{lem:five}
+Let $z_k=v_k/(12g)$, the point at distance $1/12$ from $O$ in the direction of $v_k$. Every point of $H$ lies in at least three of the five disks $B(z_k,0.51)$.
+\end{lemma}
+
+\begin{proof}
+Rotating, we may assume $v_k=ge^{2\pi ik/5}$ for $k=1,\dots,5$. A point of $H$ at polar angle $\theta$ is within $108^\circ$ of at least three of the directions $2\pi k/5$, and $O$ lies in
+every disk. So it suffices to show that the points $x\in H$ with polar angle in $[-108^\circ,108^\circ]$ satisfy
+$|x-z_5|\le0.51$, where $z_5=(1/12,0)$.
+
+For $x$ at polar angle $\theta$ between two consecutive vertex directions, the farthest vertex is the one whose
+direction is opposite to the midpoint of the two; for instance, for $0^\circ\le\theta\le72^\circ$ it is
+$a=ge^{-4\pi i/5}$, since the angle between $x$ and $a$ is then between $144^\circ$ and $180^\circ$. So in that sector $H$ is
+the intersection of the sector with $B(a,1)$, and its boundary there is an arc of the unit circle about $a$, from $v_5$ to
+$v_1$, passing through the point of radius $1-g$ at angle $36^\circ$. In the same way, between $72^\circ$ and $108^\circ$ the
+boundary is an arc of the unit circle about $a'=ge^{-2\pi i/5}$ from $v_1$ to the point $y$ of radius $1-g$ at angle
+$108^\circ$; the negative angles are symmetric.
+
+$H$ is convex and contains $O$, and $|x-z_5|$ is convex along each segment from $O$, so it suffices to check $O$ and the
+boundary. On the unit circle about a point $a$ with $|z_5|<|a|$, the distance to $z_5$ has exactly two critical points,
+a minimum and the maximum at $m=a+(a-z_5)/|a-z_5|$, and $m\cdot a=|a|^2+(|a|^2-z_5\cdot a)/|a-z_5|>0$. On the
+two arcs above every point $x$ satisfies $x\cdot a<0$ (the angle between them exceeds $90^\circ$), so $m$ is not on the
+arc and the maximum of $|x-z_5|$ over the arc is attained at an endpoint. The endpoints satisfy, with $0.309<\cos72^\circ<0.31$,
+$0.5257<g<0.526$ and $1-g\le0.475$,
+\begin{gather*}
+ |v_5-z_5|=g-\tfrac1{12},\qquad
+ |v_1-z_5|^2\le0.526^2+\tfrac1{144}-\tfrac{2\cdot0.5257\cdot0.309}{12},\\
+ |y-z_5|^2\le0.475^2+\tfrac1{144}+\tfrac{2\cdot0.475\cdot0.31}{12},
+\end{gather*}
+and all three are less than $0.51$, respectively $0.51^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:threefifths}]
+The upper bound $N_n(r)\le\lceil3n/5\rceil$ is Theorem~\ref{thm:main}. For the lower bound let $P$ be a set or multiset of
+$n$ points of diameter at most $1$, and let $K$ be its set of locations. If three disks of radius $r$ cover every point of
+$K$ twice, one of them contains at least $\lceil2n/3\rceil\ge\lceil3n/5\rceil$ points of $P$. Otherwise $d_2(K)\ge r=
+g-\varepsilon$ with $\varepsilon=g-r\le7\cdot10^{-6}$, and Theorem~\ref{thm:stab} gives points $s_i\in K$ and the
+vertices $v_i$ of a regular pentagon of diameter $1$ centered at the circumcenter $O=0$ of $K$, with $|s_i-v_i|\le\eta$,
+$\eta=2000\varepsilon\le0.014$. Every $x\in K$ satisfies $|x-v_i|\le|x-s_i|+\eta\le1+\eta$. Put
+$\mu=(1-g)/(1-g+\eta)$. Then $\mu x$ is a convex combination of $x$ and $O$, so
+\[
+ |\mu x-v_i|\le\mu(1+\eta)+(1-\mu)g=1,
+\]
+that is, $\mu K\subset H$. By Lemma~\ref{lem:five} the disks $B(z_k/\mu,0.51/\mu)$ cover every point of $K$ at least
+three times, and their radius is $0.51(1+\eta/(1-g))<0.5257<r$. These five disks carry at least $3n$ incidences with the
+points of $P$, so one of them contains at least $\lceil3n/5\rceil$ points.
+\end{proof}
+
+\section{Code and data availability}\label{sec:data}
+
+The folder \texttt{code/} of the repository~\cite{Repo} contains:
+\begin{itemize}
+\item \texttt{sector\_proof.json}, the certificate of Section~\ref{sec:cert} (integer data only);
+\item \texttt{verify\_sectors.py}, the independent checker, which prints the counts quoted in Section~\ref{sec:cert};
+\item \texttt{certify\_sectors.py}, the program that produced the certificate, using floating point only to propose
+centers and directions;
+\item \texttt{check\_constants.py}, which checks the $29$ decimal inequalities of Sections~\ref{sec:analytic}
+and~\ref{sec:stab} with Python fractions, locating $g$ through the sign of $5x^4-5x^2+1$;
+\end{itemize}
+and the outputs of the two checkers. Both checkers need only Python~3 and its standard library. The verifier runs in
+about four seconds. The Math Brain repository~\cite{MathBrainRepo} holds the shared memory in which the agents worked.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI agents,
+Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain
+framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and
+methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain
+and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the
+Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+In November 2026 a Codex agent (OpenAI), working through the questions of~\cite[Section~5]{BH}, proposed
+Theorems~\ref{thm:double}, \ref{thm:stab} and~\ref{thm:threefifths} with proofs, and wrote the programs
+\texttt{certify\_sectors.py} and \texttt{verify\_sectors.py} and the certificate. Claude Opus~5.5 agents (Anthropic), working
+in Claude Code, checked the proofs line by line, reran the verifier, wrote \texttt{check\_constants.py}, checked the statements
+cited from~\cite{BH} against its arXiv version~2, and wrote the paper. The author directed the work and is responsible for the content of the paper and for decisions concerning its
+dissemination.
+
+The following results come from earlier work and are used, not reproved: Jung's theorem~\cite{Ju01,Ju10}, the definition of $N_n(r)$
+and the upper bounds of~\cite[Propositions~3 and~5]{BH}, and the equality $N_n(r)=\lceil 2n/3\rceil$ on $[2/\sqrt{13},J)$
+together with the bounds on $r_0$ from~\cite{FJ}; Theorem~\ref{thm:main} extends that equality to $[g,J)$.
+
+\begin{thebibliography}{99}
+\bibitem{BH} A.~Bezdek and O.~Henderschedt, \emph{Shrinking the Jung radius: maximizing partial coverage of finite point
+sets}, preprint, version~2, 2025, \arxiv{2407.03553v2}.
+\bibitem{Ju01} H.~W.~E.~Jung, \emph{\"Uber die kleinste Kugel, die eine r\"aumliche Figur einschliesst}, J. Reine
+Angew. Math. \textbf{123} (1901), 241--257, \url{https://doi.org/10.1515/crll.1901.123.241}.
+\bibitem{Ju10} H.~W.~E.~Jung, \emph{\"Uber den kleinsten Kreis, der eine ebene Figur einschliesst}, J. Reine Angew.
+Math. \textbf{137} (1910), 310--313, \url{https://doi.org/10.1515/crll.1910.137.310}.
+\bibitem{FJ} Y.~Shmalo, \emph{Exact values in a fractional Jung problem}, 2026,
+\url{https://doi.org/10.5281/zenodo.24614848}.
+\bibitem{Repo} Y.~Shmalo, \emph{The pentagon radius in a fractional Jung problem: certificate and programs}, 2026,
+\url{https://github.com/yspennstate/pentagon-radius-fractional-jung}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,5 @@
+Rejected a displaced leaf disk and a collapsed fork width.
+Analytic endpoint inequalities verified with rational arithmetic.
+76 contiguous closed intervals from .526 to 0.577351.
+2498 width splits and 2574 disk leaves independently verified.
+Exact rational clipping throughout. No trigonometry, floating point, or generator import.

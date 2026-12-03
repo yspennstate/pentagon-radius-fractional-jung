@@ -1,0 +1,30 @@
+ok   bracket of g
+ok   0.5257 < g < 0.526
+ok   d > 0.16 when q > 0.5257
+ok   |U| < 0.001
+ok   vertex radii > 0.524
+ok   barycentric weight > 0.23
+ok   D ratio > 0.9
+ok   0.23 * 4.5 > 1
+ok   leaf radius < g - 7e-6
+ok   g - 7e-6 > 0.5257
+ok   1/0.035 <= 29
+ok   (R+q)(R-q)/(2d) <= 99 eps
+ok   t_i, R stay in [0.524, 0.526]
+ok   cos A > -0.85 on the box
+ok   cos A < 0 on the box
+ok   numerator < 1.003
+ok   sin A > 1/2
+ok   partial derivatives < 8
+ok   1040 = 8*(29+101), 1616 = 8*202, 464 = 8*58
+ok   position error < 2000 eps
+ok   eta = 2000 eps <= 0.014
+ok   neighborhoods disjoint
+ok   0.309 < cos72
+ok   cos72 < 0.31
+ok   vertex at 72 degrees
+ok   1 - g <= 0.475
+ok   cut ray at 108 degrees
+ok   vertex at 0 degrees
+ok   rescaled radius < 0.5257
+29 of 29 rational checks passed
