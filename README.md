@@ -1,5 +1,7 @@
 # The pentagon radius in a fractional Jung problem
 
+Paper: [main.pdf](paper/main.pdf)
+
 Zenodo: [doi:10.5281/zenodo.24765851](https://doi.org/10.5281/zenodo.24765851) (all versions).
 
 Yitzchak Shmalo, Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and
